@@ -170,3 +170,28 @@ html.still{scroll-behavior:auto}.still *,.still *:after,.still *:before{transiti
 @keyframes obito-blink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.1)}}@keyframes obito-breathe{50%{transform:translateY(-.5px)}}@keyframes obito-step{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}@keyframes obito-fire{to{transform:translateY(-1px);opacity:.5}}@keyframes obito-wave{from{transform:rotate(-110deg)}to{transform:rotate(-155deg)}}@keyframes obito-dance{from{transform:rotate(-9deg) translateY(-1px)}to{transform:rotate(9deg) translateY(-2px)}}@keyframes obito-land{0%{transform:scale(1.18,.8)}100%{transform:none}}
 /* Reference-inspired contact page, retaining the original dark palette. */
 .contact-page{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start;max-width:1120px;padding-top:145px;padding-bottom:110px}.contact-kicker{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.12em}.contact-kicker span{width:7px;height:7px;background:#7ff3e8;display:inline-block;border-radius:50%;box-shadow:0 0 10px #7ff3e8}.contact-page h1{font-size:clamp(44px,4.8vw,68px);letter-spacing:-.055em;line-height:1.04;margin:20px 0 22px}.contact-page h1 em{font-style:normal;color:#a8d5ff}.contact-page .big{font-size:18px;line-height:1.65}.contact-page .mail{display:flex;flex-wrap:wrap;margin-top:30px;gap:12px}.contact-page .mail a{font-size:clamp(16px,1.6vw,20px)}.contact-page .details{margin-top:32px;padding-top:27px;gap:22px}.contact-page .contact-note{border-top:1px solid var(--line);padding-top:22px;margin-top:28px;font-size:14px;line-height:1.65;color:#a9b8cf}.contact-page .contact-form{min-width:0;padding:clamp(23px,3.2vw,40px);border-radius:22px}.contact-form h2{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.04em}.contact-form .spread .pill{white-space:nowrap}.contact-form .spread{gap:12px}.contact-form .spread small{max-width:175px}.contact-form fieldset{min-width:0}.contact-form .duo{gap:12px}@media(max-width:800px){.contact-page{grid-template-columns:1fr;padding-top:110px;gap:38px;padding-bottom:64px}.contact-page .details{grid-template-columns:1fr 1fr}}@media(max-width:430px){.contact-page .details{grid-template-columns:1fr}.contact-page .contact-form .spread button{margin-top:14px;width:100%}}
+
+/* Name perch fix */
+.name-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.name-row h1 {
+    width: fit-content;
+    margin: 0;
+    line-height: 1;
+}
+
+.name-perch {
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+    background: transparent;
+}

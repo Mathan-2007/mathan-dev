@@ -14,7 +14,7 @@
  function face(delta){if(Math.abs(delta)>1){direction=Math.sign(delta);bot.dataset.facing=direction}}
  function paint(){bot.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;bot.style.setProperty('--shadow',String(clamp(1-(ground()-y)/400,.1,1)))}
  function platform(el,offset){if(!el?.isConnected)return null;const r=el.getBoundingClientRect();return {x:clamp(r.left+offset,0,right()),y:r.top-47}}
- function candidates(){return [...document.querySelectorAll('main h1,main h2,main h3,[data-perch]')].map(el=>{let r=el.getBoundingClientRect();return {el,r}}).filter(({r})=>r.width>=75&&r.top>100&&r.top<innerHeight-95&&r.left<innerWidth-55&&r.right>40)}
+ function candidates(){return [...document.querySelectorAll('main h1,main h2,main h3,[data-perch]')].map(el=>{let r=el.getBoundingClientRect();return {el,r}}).filter(({el,r})=>r.width>=(el.matches("[data-perch]")?48:75)&&r.top>100&&r.top<innerHeight-95&&r.left<innerWidth-55&&r.right>40)}
  function idle(now=performance.now()){mode='idle';setPose(hover?'wave':document.querySelector('.music[aria-pressed=true]')?'dance':'idle');next=now+rand(2200,4600)}
  function fly(tx,ty,target=null){face(tx-x);mode='fly';setPose('fly');perch=null;flight={x,y,tx,ty,target,start:performance.now(),duration:clamp(Math.hypot(tx-x,ty-y)*1.5,650,1600)};next=Infinity}
  function fall(dx=0,dy=0){perch=null;flight=null;vx=dx;vy=dy;mode='fall';setPose('fall');face(dx);next=Infinity}
